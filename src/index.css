@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Global Resets & Base ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --color-cyan:    #00F0FF;
+  --color-crimson: #FF0055;
+  --color-purple:  #BF00FF;
+  --rgb-active:    var(--color-cyan);
+  --bg-page:       #09090B;
+  --bg-surface:    #121216;
+  --bg-surface-2:  #1A1A22;
+  --text-main:     #E4E4E7;
+  --text-muted:    #A1A1AA;
+  --glass-bg:      rgba(18, 18, 22, 0.75);
+  --glass-border:  rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme='light'] {
+  --bg-page:       #F4F6FA;
+  --bg-surface:    #FFFFFF;
+  --bg-surface-2:  #EAEFF7;
+  --text-main:     #111827;
+  --text-muted:    #4B5563;
+  --glass-bg:      rgba(255, 255, 255, 0.82);
+  --glass-border:  rgba(15, 23, 42, 0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ─── 3D Perspective Utilities ─────────────────────────────── */
+.perspective-800  { perspective: 800px; }
+.perspective-1200 { perspective: 1200px; }
+.perspective-2000 { perspective: 2000px; }
+.preserve-3d      { transform-style: preserve-3d; }
+
+/* ─── Glassmorphism ─────────────────────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+}
+.glass-light {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+}
+:root[data-theme='light'] .glass-light {
+  background: rgba(15, 23, 42, 0.04);
+}
+:root[data-theme='light'] .scanlines::after {
+  display: none;
+}
+:root[data-theme='light'] .spec-pill {
+  background: rgba(0, 145, 178, 0.1);
+  border-color: rgba(0, 145, 178, 0.35);
+  color: #0369A1;
+}
+
+/* ─── RGB Neon Glow Text ────────────────────────────────────── */
+.glow-cyan    { text-shadow: 0 0 10px #00F0FF, 0 0 30px rgba(0,240,255,0.4); }
+.glow-crimson { text-shadow: 0 0 10px #FF0055, 0 0 30px rgba(255,0,85,0.4); }
+.glow-purple  { text-shadow: 0 0 10px #BF00FF, 0 0 30px rgba(191,0,255,0.4); }
+
+/* ─── Edge Lighting Border ──────────────────────────────────── */
+.edge-cyan {
+  box-shadow: 0 0 0 1px rgba(0,240,255,0.3),
+              0 0 20px rgba(0,240,255,0.15),
+              inset 0 0 20px rgba(0,240,255,0.03);
+}
+.edge-crimson {
+  box-shadow: 0 0 0 1px rgba(255,0,85,0.3),
+              0 0 20px rgba(255,0,85,0.15),
+              inset 0 0 20px rgba(255,0,85,0.03);
+}
+.edge-purple {
+  box-shadow: 0 0 0 1px rgba(191,0,255,0.3),
+              0 0 20px rgba(191,0,255,0.15),
+              inset 0 0 20px rgba(191,0,255,0.03);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #09090B; }
+::-webkit-scrollbar-thumb {
+  background: rgba(0,240,255,0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(0,240,255,0.6); }
+
+/* ─── Scanline overlay (subtle CRT) ────────────────────────── */
+.scanlines::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── Product card 3D tilt base ─────────────────────────────── */
+.card-3d-wrap {
+  transform-style: preserve-3d;
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+/* ─── Glare overlay ─────────────────────────────────────────── */
+.glare-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 10;
+  mix-blend-mode: overlay;
+}
+
+/* ─── Spec badge pill ───────────────────────────────────────── */
+.spec-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(0,240,255,0.1);
+  border: 1px solid rgba(0,240,255,0.3);
+  color: #00F0FF;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.spec-pill-crimson {
+  background: rgba(255,0,85,0.1);
+  border-color: rgba(255,0,85,0.3);
+  color: #FF0055;
+}
+.spec-pill-purple {
+  background: rgba(191,0,255,0.1);
+  border-color: rgba(191,0,255,0.3);
+  color: #BF00FF;
+}
+
+/* ─── Button styles ─────────────────────────────────────────── */
+.btn-neon {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.btn-neon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-neon:hover::before { opacity: 1; }
+
+/* ─── Gradient text ─────────────────────────────────────────── */
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #00F0FF 0%, #BF00FF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-text-fire {
+  background: linear-gradient(135deg, #FF0055 0%, #FF8C00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Wattage bar animation ─────────────────────────────────── */
+.wattage-bar { transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ─── 3D Isometric Case ─────────────────────────────────────── */
+.iso-face {
+  position: absolute;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* ─── Layer inspect animation ───────────────────────────────── */
+.layer-explode-enter { animation: layerExplode 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+@keyframes layerExplode {
+  from { transform: translateZ(0px); opacity: 0.3; }
+  to   { transform: var(--layer-z); opacity: 1; }
+}
+
+/* ─── Custom range slider ───────────────────────────────────── */
+input[type='range'].neon-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: rgba(0,240,255,0.2);
+  border-radius: 2px;
+  outline: none;
+}
+input[type='range'].neon-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00F0FF;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0,240,255,0.6);
+}
+
+/* ─── Hide default number input arrows ─────────────────────── */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
